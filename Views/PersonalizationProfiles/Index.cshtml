@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Milestone3WebApp.Models.PersonalizationProfile>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<!-- Search Form -->
+<form method="get" asp-action="Index">
+    <label for="LearnerID">Learner ID</label>
+    <input type="number" id="LearnerID" name="LearnerID" />
+    <button type="submit">Search</button>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.PreferedContentType)</th>
+            <th>@Html.DisplayNameFor(model => model.EmotionalState)</th>
+            <th>@Html.DisplayNameFor(model => model.PersonalityType)</th>
+            <th>Learner ID</th>
+            <th>Actions</th> <!-- Column for action buttons -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.PreferedContentType)</td>
+                <td>@Html.DisplayFor(modelItem => item.EmotionalState)</td>
+                <td>@Html.DisplayFor(modelItem => item.PersonalityType)</td>
+                <td>
+                    @if (item.Learner != null)
+                    {
+                        @item.Learner.LearnerId
+                    }
+                    else
+                    {
+                        <span>N/A</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-learnerId="@item.LearnerId" asp-route-profileId="@item.ProfileId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-learnerId="@item.LearnerId" asp-route-profileId="@item.ProfileId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-learnerId="@item.LearnerId" asp-route-profileId="@item.ProfileId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

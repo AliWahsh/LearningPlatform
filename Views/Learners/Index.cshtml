@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Milestone3WebApp.Models.Learner>
+
+@{
+    ViewData["Title"] = "Learner Index";
+}
+
+<h1>Learner Index</h1>
+
+<!-- Filter Form -->
+<form method="get" action="@Url.Action("Index", "Learners")">
+    <label for="LearnerID">Learner ID:</label>
+    <input type="number" id="LearnerID" name="LearnerID" />
+    <button type="submit">Search</button>
+</form>
+
+<p>
+    <a asp-action="Create">Create New Learner</a>
+</p>
+
+<!-- Table displaying learners and their profile IDs -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>Learner ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Profile IDs</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var learner in Model)
+        {
+            <tr>
+                <td>@learner.LearnerId</td>
+                <td>@learner.FirstName</td>
+                <td>@learner.LastName</td>
+                <td>
+                    <!-- Display Profile IDs with clickable links -->
+                    @if (learner.PersonalizationProfiles != null && learner.PersonalizationProfiles.Any())
+                    {
+                        <ul>
+                            @foreach (var profile in learner.PersonalizationProfiles)
+                            {
+                                <li>
+                                    <!-- Link to Profile Details -->
+                                    <a asp-controller="PersonalizationProfiles" asp-action="Details" asp-route-id="@profile.ProfileId">
+                                        @profile.ProfileId
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No Profiles</span>
+                    }
+                </td>
+                <td>
+                    <!-- Action Links -->
+                    @Html.ActionLink("Edit", "Edit", new { id = learner.LearnerId }) |
+                    @Html.ActionLink("Details", "Details", new { id = learner.LearnerId }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = learner.LearnerId })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
